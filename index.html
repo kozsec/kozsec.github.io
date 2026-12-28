@@ -1,57 +1,181 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="セキュリティとテクノロジーについて、調べ、考え、学んだことを形にしています。">
-  <title>kozsec | Security &amp; Technology</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101827;--panel:#172338;--text:#edf4fb;--muted:#a6b5c8;--cyan:#48e0dc;--line:rgba(177,203,225,.16)}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(35,111,133,.22),transparent 38%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{padding:28px 0;border-bottom:1px solid var(--line)}
-    .brand{font-size:1.05rem;font-weight:750;letter-spacing:.08em}.brand span{color:var(--cyan)}
-    main{padding:86px 0 76px}
-    .eyebrow{color:var(--cyan);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-    h1{max-width:760px;margin:16px 0 20px;font-size:clamp(2.5rem,7vw,5.2rem);line-height:1.08;letter-spacing:-.055em}
-    h1 span{color:var(--cyan)}
-    .intro{max-width:650px;color:var(--muted);font-size:1.08rem}
-    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:62px}
-    .project{display:block;min-height:190px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(29,48,70,.9),rgba(20,32,49,.82));transition:transform .2s,border-color .2s}
-    .project:hover{transform:translateY(-4px);border-color:rgba(72,224,220,.65)}
-    .project .num{color:var(--cyan);font-size:.75rem;letter-spacing:.15em}
-    .project h2{margin:14px 0 8px;font-size:1.35rem}
-    .project p{margin:0;color:var(--muted);font-size:.94rem}
-    .arrow{display:inline-block;margin-top:20px;color:var(--cyan);font-size:.9rem}
-    footer{padding:24px 0 36px;border-top:1px solid var(--line);color:#8293a8;font-size:.82rem}
-    @media(max-width:640px){main{padding:62px 0 54px}.projects{grid-template-columns:1fr;margin-top:42px}.project{min-height:0}.wrap{width:min(100% - 32px,1080px)}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>koz | Profile</title>
+
+    <link rel="stylesheet" href="/sec_dashboard/css/style.css">
+    <link rel="stylesheet" href="/sec_dashboard/css/profile.css">
 </head>
+
 <body>
-  <header><div class="wrap"><a class="brand" href="/">KOZ<span>SEC</span></a></div></header>
-  <main class="wrap">
-    <div class="eyebrow">Security &amp; Technology</div>
-    <h1>知ることから、<br><span>守る力</span>へ。</h1>
-    <p class="intro">セキュリティとテクノロジーについて、調べ、考え、学んだことを形にしています。</p>
-    <section class="projects" aria-label="コンテンツ">
-      <a class="project" href="/sec_dashboard/">
-        <div class="num">01 / SECURITY</div>
-        <h2>Security Watch</h2>
-        <p>セキュリティに関するニュースや脆弱性情報をまとめています。</p>
-        <span class="arrow">Explore →</span>
-      </a>
-      <a class="project" href="/article/">
-        <div class="num">02 / KNOWLEDGE</div>
-        <h2>Articles</h2>
-        <p>ビジネス、経済、テクノロジーなどの学習内容を記事にしています。</p>
-        <span class="arrow">Read articles →</span>
-      </a>
-    </section>
-  </main>
-  <footer><div class="wrap">© <span id="year"></span> kozsec. All rights reserved.</div></footer>
-  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<main>
+    <div class="container profile-page">
+        <section class="profile-hero">
+            <div class="profile-eyebrow">PROFILE</div>
+            <div class="profile-identity">
+                <div class="profile-mark">koz</div>
+                <div class="profile-details">
+                    <div class="profile-product">
+                        <dl class="profile-specs">
+                            <div>
+                                <dt>商品名</dt>
+                                <dd>こざもん</dd>
+                            </div>
+                            <div>
+                                <dt>製造年</dt>
+                                <dd>1989年9月</dd>
+                            </div>
+                            <div>
+                                <dt>製造地</dt>
+                                <dd>北海道</dd>
+                            </div>
+                            <div>
+                                <dt>加工地</dt>
+                                <dd>千葉県</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <a class="profile-contact" href="https://x.com/koz_sec" target="_blank" rel="noopener noreferrer">
+                <span>CONTACT</span>
+                <span>@koz_sec ↗</span>
+            </a>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-section-heading">
+                <div>
+                    <span class="profile-section-index">01 / PROJECTS</span>
+                </div>
+            </div>
+
+            <div class="profile-project-grid">
+                <article class="profile-project-card project-security-watch">
+                    <div class="profile-project-top">
+                        <span class="profile-project-icon">01</span>
+                        <h3>Security Watch</h3>
+                    </div>
+                    <p>脆弱性情報やセキュリティ関連ニュースを自動収集するダッシュボード</p>
+                    <a href="/sec_dashboard/" target="_blank" rel="noopener noreferrer" class="profile-project-link">
+                        View <span>↗</span>
+                    </a>
+                </article>
+
+                <article class="profile-project-card">
+                    <div class="profile-project-top">
+                        <span class="profile-project-icon">02</span>
+                        <h3>Security Movie</h3>
+                    </div>
+                    <p>セキュリティ関連の動画</p>
+                    <a href="/sec_dashboard/movie.html" target="_blank" rel="noopener noreferrer" class="profile-project-link">
+                        View <span>↗</span>
+                    </a>
+                </article>
+
+                <article class="profile-project-card">
+                    <div class="profile-project-top">
+                        <span class="profile-project-icon">03</span>
+                        <h3>Security Links</h3>
+                    </div>
+                    <p>セキュリティ関連のリンク集</p>
+                    <a href="/sec_dashboard/link.html" target="_blank" rel="noopener noreferrer" class="profile-project-link">
+                        View <span>↗</span>
+                    </a>
+                </article>
+
+                <article class="profile-project-card">
+                    <div class="profile-project-top">
+                        <span class="profile-project-icon">04</span>
+                        <h3>Articles</h3>
+                    </div>
+                    <p>ビジネス、経済、テクノロジーなどの学習内容をまとめた記事</p>
+                    <a href="/article/" class="profile-project-link">
+                        View <span>↗</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-section-heading">
+                <div>
+                    <span class="profile-section-index">02 / CERTIFICATIONS</span>
+                </div>
+            </div>
+
+            <div class="profile-certifications">
+                <div class="profile-certification">
+                    <time datetime="2025-07-04">2025.07.04</time>
+                    <span>ネットワークスペシャリスト</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2025-01-27">2025.01.27</time>
+                    <span>公認情報システム監査人（CISA）</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2024-07-04">2024.07.04</time>
+                    <span>ITストラテジスト</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2024-06-21">2024.06.21</time>
+                    <span>公認情報セキュリティマネージャー（CISM）</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2024-04-01">2024.04.01</time>
+                    <span>情報処理安全確保支援士 登録</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2023-10-18">2023.10.18</time>
+                    <span>認定情報システムセキュリティプロフェッショナル（CISSP）</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2022-06-30">2022.06.30</time>
+                    <span>産業サイバーセキュリティエキスパート</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2018-06-20">2018.06.20</time>
+                    <span>情報処理安全確保支援士（試験合格）</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2017-12-11">2017.12.11</time>
+                    <span>ITIL Foundation</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2016-12-16">2016.12.16</time>
+                    <span>応用情報技術者</span>
+                </div>
+                <div class="profile-certification">
+                    <time datetime="2008-11-13">2008.11.13</time>
+                    <span>基本情報技術者</span>
+                </div>
+            </div>
+        </section>
+
+        
+    </div>
+</main>
+
+
+<footer class="profile-footer">
+    <div class="container">
+        <div class="profile-social-links">
+            <a href="https://github.com/kozsec" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+            <a href="https://x.com/koz_sec" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+        </div>
+        <p>© <span id="year"></span> koz. All rights reserved.</p>
+    </div>
+</footer>
+<style>
+.profile-footer{position:relative;margin-top:24px;padding:24px 0 32px;background:#172033;color:#f8fafc;text-align:center}
+.profile-footer .profile-social-links{justify-content:center}
+.profile-footer .profile-social-links a{color:#48e0dc;background:transparent;border-color:#40506a}
+.profile-footer p{margin:16px 0 0;color:#a6b5c8;font-size:.75rem}
+.profile-footer::before,.profile-footer::after{display:none}
+</style>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
