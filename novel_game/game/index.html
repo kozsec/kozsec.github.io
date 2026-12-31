@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<title>VITRON | FIRST CONNECTION - Investigation Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--line:#2b405c;--text:#e8eef7;--muted:#9eafc5;--cyan:#6dd6df;--gold:#f0c879;--red:#f08c8c;--green:#8bd6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3150 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.65}
+button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:4px 0 18px;margin-bottom:22px}
+.brand{letter-spacing:.18em;font-size:12px;color:var(--cyan);font-weight:700}.chapter{font-size:12px;color:var(--muted);letter-spacing:.12em}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:8px 0 6px;letter-spacing:.04em}
+.subtitle{color:var(--muted);margin:0 0 22px}
+.statusbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.status{border:1px solid var(--line);background:#101b2b;padding:7px 12px;border-radius:999px;font-size:12px;color:var(--muted)}.status b{color:var(--text);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(160deg,rgba(24,40,61,.96),rgba(15,26,42,.98));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px #0003}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2{font-size:13px;letter-spacing:.12em;margin:0;color:#c8d7e9}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:.12em}
+.scene{padding:22px;min-height:290px}.scene-tag{font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.scene h3{font-size:21px;margin:0 0 12px}.scene p{margin:0 0 12px;color:#cbd7e6}.scene p:last-child{margin-bottom:0}
+.objects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px 18px}
+.object{background:#14243a;border:1px solid #304966;border-radius:12px;padding:14px;text-align:left;transition:.18s;min-height:96px}
+.object:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px);background:#1a3049}
+.object:disabled{opacity:.55;cursor:default}.object .icon{font-size:20px;display:block;margin-bottom:6px}.object strong{display:block;font-size:14px}.object small{color:var(--muted);font-size:11px}
+.dialogue{margin:0 18px 18px;border-left:3px solid var(--cyan);background:#0d1929;padding:14px 16px;border-radius:0 10px 10px 0;min-height:76px}
+.speaker{display:block;color:var(--cyan);font-size:12px;font-weight:700;margin-bottom:4px}.dialogue p{margin:0;font-size:14px}
+.side{display:grid;gap:18px}.side .panel-body{padding:16px 18px}
+.progress{height:6px;background:#263950;border-radius:9px;overflow:hidden;margin:10px 0 4px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55bfcf,#8bd6ad);transition:width .25s}
+.muted{color:var(--muted);font-size:12px}.clue-list{display:grid;gap:9px;margin-top:12px}
+.clue{border:1px solid var(--line);background:#101b2b;border-radius:10px;padding:11px 12px}.clue-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.clue strong{font-size:13px}.clue p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.new{font-size:10px;color:var(--green);border:1px solid #386d5a;border-radius:999px;padding:1px 7px}
+.evidence{padding:16px 18px;border-top:1px solid var(--line)}.evidence h3{font-size:13px;margin:0 0 8px}.checks{display:grid;gap:8px;margin:12px 0}
+.check{display:flex;gap:9px;align-items:flex-start;background:#101b2b;border:1px solid var(--line);padding:9px 10px;border-radius:9px;font-size:12px}.check input{accent-color:#68d1da;margin-top:4px}
+.btn{border:1px solid #477184;background:#1b3b50;color:#e8fbff;border-radius:10px;padding:10px 14px;font-weight:650;font-size:13px}.btn:hover{background:#24536a}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.secondary{background:#15243a;border-color:var(--line);color:#d6e2ef}.btn.gold{background:#453a26;border-color:#8d7445;color:#ffedc7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.feedback{margin-top:12px;padding:12px;border-radius:10px;font-size:13px;display:none}.feedback.show{display:block}.feedback.good{background:#14372e;border:1px solid #39775f}.feedback.bad{background:#3a2428;border:1px solid #78454b}
+.choice{width:100%;text-align:left;margin:7px 0;padding:12px 14px;background:#13243a;border:1px solid var(--line);border-radius:10px;font-size:13px}.choice:hover{border-color:var(--gold)}
+footer{color:#71849c;font-size:11px;text-align:center;margin-top:24px}
+.overlay{position:fixed;inset:0;background:#050b14d9;display:none;place-items:center;padding:20px;z-index:5}.overlay.show{display:grid}.modal{max-width:520px;width:100%;background:#14243a;border:1px solid #46617d;border-radius:18px;padding:26px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 8px}.modal p{color:#c5d4e5}.modal .btn{margin-top:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.scene{min-height:0}.side{grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}
+@media(max-width:540px){.shell{padding:16px 12px 32px}.objects{grid-template-columns:1fr}.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}.scene{padding:18px}.panel-head{padding:12px 15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">VITRON / SECURITY &amp; RISK MANAGEMENT</div><div class="chapter">INTERACTIVE INVESTIGATION · PROTOTYPE 0.1</div></div><div class="status">CASE <b>01</b> / FIRST CONNECTION</div></header>
+<h1>リハーサル会場の異常</h1>
+<p class="subtitle">現場を調べ、情報を集め、証拠を提示してください。正しい判断にたどり着けば、次の場面へ進めます。</p>
+<div class="statusbar"><div class="status">現在地：<b>イベントホール・舞台袖</b></div><div class="status">目的：<b>デモ環境の不具合を解決する</b></div><div class="status">同行：<b>movi</b></div></div>
+<div class="layout">
+<main class="panel">
+<div class="panel-head"><h2>INVESTIGATION AREA</h2><span class="eyebrow" id="phaseLabel">PHASE 01 · 調査</span></div>
+<div class="scene" id="scene">
+<div class="scene-tag">EVENT HALL / REHEARSAL</div>
+<h3>予定どおりに動かないデモ機器</h3>
+<p>リハーサル中、ステージ上のデモ機器が想定どおりに動作しません。イベント運営担当者によると、前日に検証用機器や顧客データを扱う環境と混在しないよう、本番用環境を切り分けたとのことです。</p>
+<p>担当者は「昨日の作業内容と現在の設定がうまくつながっていない」と話しています。原因を決めつけず、現場に残された情報を確認しましょう。</p>
+</div>
+<div class="objects" id="objects">
+<button class="object" data-clue="config"><span class="icon">▣</span><strong>デモ端末の設定画面</strong><small>現在の接続先・環境設定を確認する</small></button>
+<button class="object" data-clue="log"><span class="icon">▤</span><strong>前日の作業記録</strong><small>環境切り分けの履歴を確認する</small></button>
+<button class="object" data-clue="manual"><span class="icon">▧</span><strong>イベント用手順書</strong><small>作業手順と前提条件を確認する</small></button>
+<button class="object" data-clue="staff"><span class="icon">◉</span><strong>運営担当者に聞く</strong><small>変更の理由と引き継ぎ状況を聞く</small></button>
+</div>
+<div class="dialogue" id="dialogue"><span class="speaker">movi</span><p>まずは現状を確認しましょう。画面や記録を調べると、手がかりが見つかるかもしれません。</p></div>
+</main>
+<aside class="side">
+<section class="panel">
+<div class="panel-head"><h2>CASE NOTES</h2><span class="eyebrow" id="count">0 / 4</span></div>
+<div class="panel-body"><div class="muted">収集した情報</div><div class="progress"><span id="progress"></span></div><div class="clue-list" id="clues"><p class="muted">まだ証拠はありません。左側の調査対象を選んでください。</p></div></div>
+</section>
+<section class="panel" id="deductionPanel">
+<div class="panel-head"><h2>EVIDENCE BOARD</h2><span class="eyebrow">提示・推理</span></div>
+<div class="evidence">
+<h3>担当者に提示する証拠を選択</h3>
+<p class="muted">不具合の原因を説明するために必要な情報を組み合わせてください。</p>
+<div class="checks" id="evidenceChecks"><p class="muted">証拠を3つ以上集めると、ここで提示できます。</p></div>
+<button class="btn" id="presentBtn" disabled>証拠を提示する</button>
+<div class="feedback" id="presentFeedback"></div>
+<div id="resolution" hidden>
+<h3 style="margin-top:18px">次に取るべき対応は？</h3>
+<button class="choice" data-answer="revert">安全のため、前日の環境分離を取り消して元に戻す</button>
+<button class="choice" data-answer="update">分離後の設定を維持し、手順書と確認記録を現状に合わせる</button>
+<button class="choice" data-answer="replace">機器の故障と判断し、デモ機器をすべて交換する</button>
+<div class="feedback" id="answerFeedback"></div>
+</div>
+</div>
+</section>
+</aside>
+</div>
+<footer>VITRON INTERACTIVE STORY PROTOTYPE · この試作品はCASE01冒頭の調査体験を切り出したものです。</footer>
+</div>
+<div class="overlay" id="ending"><div class="modal"><div class="eyebrow">CASE 01 · FIRST CONNECTION</div><h2>問題を解決しました</h2><p>原因は機器の故障ではなく、環境を切り分けた後も、古い構成を前提とした手順書が使われていたことでした。</p><p>環境分離そのものは、顧客データを守るための適切な判断です。設定を安易に戻すのではなく、変更履歴を残し、現在の構成に合わせて手順書を更新する必要があります。</p><p><b>movi「いい調査でした。原因を決めつけず、証拠をつないで考えられましたね」</b></p><p>これでリハーサルを再開できます。続きでは、別の不具合も調査することになります。</p><button class="btn" id="closeEnding">冒頭の調査をもう一度見る</button></div></div>
+<script>
+const data={
+ config:{title:"デモ端末の設定画面",body:"現在のデモ環境は、顧客データを扱う環境から分離されています。端末はイベント用ネットワークに接続され、設定値そのものに異常は見当たりません。",detail:"記録：イベント用ネットワーク／分離状態：有効／機器登録：正常",speaker:"あなた",line:"設定値は現在の構成と一致しています。設定が壊れているとは限らなさそうです。"},
+ log:{title:"前日の作業記録",body:"前日18:40、イベント運営担当者がデモ環境を分離。作業目的は「検証用機器および顧客データとの混在防止」。作業は完了扱いですが、変更差分の添付と手順書更新の記録はありません。",detail:"作業記録：環境分離／目的：顧客データ保護／手順書更新：記録なし",speaker:"movi",line:"作業の目的は明確ですが、その後の手順書更新は記録されていませんね。"},
+ manual:{title:"イベント用手順書",body:"手順書は旧デモ環境を前提にしています。接続先の確認方法は記載されていますが、環境分離後のネットワーク構成や確認手順は反映されていません。",detail:"文書：イベントデモ手順 v1.4／更新日：環境分離作業より前",speaker:"あなた",line:"手順書の前提が、現在の環境と合っていません。"},
+ staff:{title:"運営担当者への聞き取り",body:"担当者は、顧客データと検証用機器が本番デモに混ざらないよう、前日に環境を分離したと説明しました。作業を急いでいたため、変更内容の引き継ぎと手順書の更新までは手が回らなかったそうです。",detail:"証言：環境分離は意図的／引き継ぎと文書更新は未完了",speaker:"イベント運営担当者",line:"顧客データが混ざることだけは避けたかったんです。作業後の資料更新まで手が回らず、申し訳ありません。"}
+};
+const found=new Set();
+const selected=new Set();
+const required=["config","log","manual"];
+const $=id=>document.getElementById(id);
+function say(speaker,line){$("dialogue").innerHTML='<span class="speaker"></span><p></p>';$("dialogue").querySelector(".speaker").textContent=speaker;$("dialogue").querySelector("p").textContent=line}
+function render(){
+ $("count").textContent=found.size+" / 4";$("progress").style.width=(found.size/4*100)+"%";
+ $("clues").innerHTML="";
+ if(!found.size){$("clues").innerHTML='<p class="muted">まだ証拠はありません。左側の調査対象を選んでください。</p>'}
+ [...found].forEach(id=>{const d=data[id],el=document.createElement("div");el.className="clue";el.innerHTML='<div class="clue-top"><strong></strong><span class="new">取得済み</span></div><p></p>';el.querySelector("strong").textContent=d.title;el.querySelector("p").textContent=d.detail;$("clues").append(el)});
+ document.querySelectorAll("[data-clue]").forEach(b=>{b.disabled=found.has(b.dataset.clue);if(b.disabled)b.querySelector("small").textContent="確認済み"});
+ if(found.size>=3){
+  $("evidenceChecks").innerHTML="";
+  [...found].forEach(id=>{const d=data[id],label=document.createElement("label");label.className="check";label.innerHTML='<input type="checkbox"><span></span>';label.querySelector("input").value=id;label.querySelector("span").textContent=d.title;label.querySelector("input").addEventListener("change",e=>{e.target.checked?selected.add(id):selected.delete(id);$("presentBtn").disabled=selected.size===0});$("evidenceChecks").append(label)});
+ }
+}
+document.querySelectorAll("[data-clue]").forEach(b=>b.addEventListener("click",()=>{
+ const id=b.dataset.clue,d=data[id];found.add(id);$("scene").innerHTML='<div class="scene-tag">EVIDENCE FOUND</div><h3></h3><p></p><p class="muted"></p>';$("scene").querySelector("h3").textContent=d.title;$("scene").querySelectorAll("p")[0].textContent=d.body;$("scene").querySelectorAll("p")[1].textContent=d.detail;
+ $("phaseLabel").textContent="PHASE 01 · 情報収集";say(d.speaker,d.line);render();
+ if(found.size===4)say("movi","これで現場の情報がそろいました。何が食い違っているのか、証拠を組み合わせて説明してみましょう。");
+}));
+$("presentBtn").addEventListener("click",()=>{
+ const ok=required.every(x=>selected.has(x));
+ const f=$("presentFeedback");f.className="feedback show "+(ok?"good":"bad");
+ f.textContent=ok?"証拠の組み合わせは妥当です。現在の設定、変更作業、手順書の前提が食い違っていることを説明できます。":"まだ説明に必要な証拠が足りません。現在の設定・前日の変更記録・手順書の前提を確認してください。";
+ if(ok){$("resolution").hidden=false;$("phaseLabel").textContent="PHASE 02 · 判断";say("movi","3つの情報がつながりましたね。環境分離は意図的に行われています。では、この後どう対応するのが適切でしょうか？")}
+});
+document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
+ const f=$("answerFeedback");
+ if(b.dataset.answer==="update"){f.className="feedback show good";f.textContent="正解です。顧客データを守るための環境分離は維持し、変更履歴を記録したうえで手順書を更新します。";$("phaseLabel").textContent="PHASE CLEAR";say("あなた","原因は機器の故障ではなく、変更後の環境と手順書の不一致でした。設定を戻すのではなく、現状に合わせて手順を整えましょう。");setTimeout(()=>$("ending").classList.add("show"),900)}
+ else{f.className="feedback show bad";f.textContent=b.dataset.answer==="revert"?"環境分離には顧客データを守る目的があります。原因を確かめずに戻すと、別のリスクを生みます。":"機器の故障を示す証拠は見つかっていません。交換を判断する前に、設定と手順の不一致を解消しましょう。"}
+}));
+$("closeEnding").addEventListener("click",()=>location.reload());
+</script>
+</body>
+</html>
