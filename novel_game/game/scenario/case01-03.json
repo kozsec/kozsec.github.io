@@ -1,0 +1,19 @@
+{
+  "background": "office",
+  "music": "case01_theme",
+  "characters": [
+    {
+      "id": "movi",
+      "position": "center",
+      "expression": "default"
+    }
+  ],
+  "title": "CASE 01 / 03",
+  "story": [
+    {
+      "type": "narration",
+      "text": "moviの説明を聞きながら、VITRONの事業全体を見ていくことにした。"
+    }
+  ],
+  "next_file": "case01-04.json"
+}
