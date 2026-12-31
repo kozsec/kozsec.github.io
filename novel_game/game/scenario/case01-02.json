@@ -1,0 +1,19 @@
+{
+  "background": "office",
+  "music": "case01_theme",
+  "characters": [
+    {
+      "id": "movi",
+      "position": "center",
+      "expression": "default"
+    }
+  ],
+  "title": "CASE 01 / 02",
+  "story": [
+    {
+      "type": "narration",
+      "text": "部署の関係を整理しながら、moviの案内を聞き進めることにした。"
+    }
+  ],
+  "next_file": "case01-04.json"
+}
