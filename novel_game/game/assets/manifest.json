@@ -1,0 +1,25 @@
+{
+  "backgrounds": {
+    "office": {
+      "src": null,
+      "description": "オフィス・イベント会場の背景画像"
+    }
+  },
+  "characters": {
+    "movi": {
+      "name": "movi",
+      "expressions": {
+        "default": null
+      },
+      "description": "moviの立ち絵"
+    }
+  },
+  "music": {
+    "case01_theme": {
+      "src": null,
+      "loop": true,
+      "description": "CASE01のBGM"
+    }
+  },
+  "sounds": {}
+}
