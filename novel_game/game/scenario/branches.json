@@ -1,0 +1,29 @@
+{
+  "branch_1_1": {
+    "next_scene": "common_2"
+  },
+  "branch_1_2": {
+    "next_scene": "common_2"
+  },
+  "branch_2_1": {
+    "next_scene": "common_3"
+  },
+  "branch_2_2": {
+    "next_scene": "common_3"
+  },
+  "branch_2_3": {
+    "next_scene": "common_3"
+  },
+  "branch_3_1": {
+    "next_scene": "common_4"
+  },
+  "branch_3_2": {
+    "next_scene": "common_4"
+  },
+  "branch_4_1": {
+    "next_scene": "common_5"
+  },
+  "branch_4_2": {
+    "next_scene": "common_5"
+  }
+}
