@@ -1,163 +1,80 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b2b">
-<title>VITRON | FIRST CONNECTION</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VITRON | CASE 01 FIRST CONNECTION</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#30445f;--text:#e8eef7;--muted:#a9b8ca;--cyan:#79d9e2;--gold:#f0c879;--green:#91d7ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b3452 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.9}
-button{font:inherit;color:inherit;cursor:pointer}.wrap{max-width:900px;margin:auto;padding:22px 18px 50px}
-header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0 16px;margin-bottom:24px}
-.brand{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:700}.chapter{font-size:11px;color:var(--muted);letter-spacing:.1em}
-h1{font-size:clamp(23px,4vw,34px);line-height:1.35;margin:0 0 8px}.lead{color:var(--muted);font-size:13px;margin:0 0 22px}
-.story{background:linear-gradient(145deg,#172a43,#101b2d);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 55px #0005}
-.scenehead{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.1em}
-.scene{padding:28px 30px 22px;min-height:300px}.place{color:var(--gold);font-size:11px;letter-spacing:.13em;margin-bottom:12px}.scene h2{font-size:21px;margin:0 0 18px;line-height:1.5}.prose{font-size:15px;color:#d7e1ed;white-space:pre-line}.prose p{margin:0 0 15px}.dialogue{margin:18px 0 0;padding:13px 16px;border-left:3px solid var(--cyan);background:#0c1929;border-radius:0 10px 10px 0}.speaker{display:block;color:var(--cyan);font-size:12px;font-weight:700;margin-bottom:4px}.dialogue p{margin:0;font-size:15px}
-.choices{padding:0 24px 24px;display:grid;gap:9px}.choice{width:100%;text-align:left;border:1px solid #405875;background:#182d46;border-radius:11px;padding:13px 16px;font-size:14px;transition:.15s}.choice:hover{border-color:var(--cyan);background:#203a57}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.controls{padding:16px 24px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:1px solid #477184;background:#1b4054;color:#e8fbff;border-radius:10px;padding:10px 20px;font-weight:650;font-size:13px}.btn:disabled{opacity:.35;cursor:not-allowed}.hint{font-size:11px;color:var(--muted)}
-.notes{margin-top:16px;border:1px solid var(--line);background:#101b2b;border-radius:13px;padding:14px 17px}.notes summary{cursor:pointer;color:#c7d8e9;font-size:12px;font-weight:700}.notes ul{padding-left:20px;margin:10px 0 0;color:var(--muted);font-size:12px}.notes li{margin:5px 0}
-footer{text-align:center;color:#71849c;font-size:11px;margin-top:22px}
-@media(max-width:600px){.wrap{padding:15px 11px 30px}.scene{padding:22px 18px;min-height:260px}.choices{padding:0 15px 17px}.controls{padding:14px 15px 17px}.scene h2{font-size:19px}}
+:root{color-scheme:dark;--ink:#eef4fb;--muted:#a8b7c9;--line:#52677f;--cyan:#8fe5ef;--panel:rgba(8,17,29,.94)}
+*{box-sizing:border-box}body{margin:0;background:#08111d;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.game{height:100svh;min-height:540px;display:flex;flex-direction:column;max-width:1500px;margin:auto;padding:14px 18px 18px;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.13em;color:var(--muted)}
+.stage{position:relative;flex:1;min-height:230px;overflow:hidden;border:1px solid #34485e;border-radius:14px;background:radial-gradient(ellipse at 50% 18%,#3b5870 0,#1b3046 40%,#101c2c 78%);isolation:isolate}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,9,17,.6));z-index:-1}
+.background-slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9db0c4;font-size:12px;letter-spacing:.12em;background:linear-gradient(135deg,rgba(120,163,190,.10),transparent 50%),radial-gradient(ellipse at 50% 100%,rgba(16,33,49,.4),transparent 60%)}
+.character-slot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:88%;width:min(42%,390px);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.character-slot img{max-height:100%;max-width:100%;object-fit:contain;object-position:bottom;display:none}
+.character-placeholder{border:1px dashed rgba(190,214,235,.3);border-bottom:0;border-radius:48% 48% 0 0;width:48%;height:62%;display:flex;align-items:center;justify-content:center;color:rgba(221,237,249,.5);font-size:11px;background:linear-gradient(180deg,rgba(194,222,242,.10),rgba(194,222,242,.02))}
+.stage-caption{position:absolute;top:15px;left:18px;color:#c3d3e3;font-size:11px;letter-spacing:.12em;text-shadow:0 1px 4px #000}
+.dialogue-window{position:relative;min-height:154px;height:154px;max-height:154px;border:1px solid #61788f;border-radius:12px;background:var(--panel);box-shadow:0 12px 32px #0008;padding:13px 18px 12px;display:flex;flex-direction:column;gap:7px;cursor:pointer}
+.speaker{font-size:12px;color:var(--cyan);font-weight:700;min-height:18px}
+.textline{font-size:15px;line-height:1.65;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.window-bottom{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}
+.advance{border:0;background:transparent;color:var(--cyan);font-size:12px;padding:3px 0}
+.progress{height:3px;background:#26394d;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#8fe5ef;width:0;transition:width .15s}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,9,17,.72);backdrop-filter:blur(5px);z-index:5}
+.overlay.open{display:flex}.choice-panel{width:min(620px,100%);padding:22px;border:1px solid #6a8199;border-radius:15px;background:rgba(12,25,41,.97);box-shadow:0 18px 60px #000a}
+.choice-title{font-size:17px;font-weight:700;margin:0 0 15px}.choice-list{display:grid;gap:9px}
+.choice{width:100%;text-align:left;border:1px solid #506a83;border-radius:9px;background:#1a3048;padding:12px 14px;font-size:14px}
+.choice:hover,.choice:focus{border-color:var(--cyan);background:#25445d}
+.bottom-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}
+@media(max-width:600px){.game{padding:9px;gap:7px}.stage{min-height:180px}.dialogue-window{height:146px;min-height:146px;max-height:146px;padding:11px 13px}.textline{font-size:14px}.character-slot{width:65%;height:82%}.choice-panel{padding:17px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div><div class="brand">VITRON / SECURITY &amp; RISK MANAGEMENT</div><div class="chapter">INTERACTIVE NOVEL · CASE 01</div></div><div class="chapter">FIRST CONNECTION</div></header>
-<h1>FIRST CONNECTION</h1>
-<p class="lead">物語を読み進め、主人公の行動を選びながら、最初の事件に向き合います。</p>
-<main class="story">
-<div class="scenehead"><span id="chapterLabel">PROLOGUE</span><span id="sceneCount">SCENE 01</span></div>
-<section class="scene" aria-live="polite">
-<div class="place" id="place"></div><h2 id="sceneTitle"></h2><div class="prose" id="prose"></div>
-<div class="dialogue" id="dialogue" hidden><span class="speaker" id="speaker"></span><p id="line"></p></div>
-</section>
-<div class="choices" id="choices"></div>
-<div class="controls"><span class="hint" id="hint">選択によって会話や手がかりが変化します。</span><button class="btn" id="next" hidden>次へ進む　›</button></div>
-</main>
-<details class="notes"><summary>調査ノート <span id="noteCount">0</span></summary><ul id="noteList"><li>まだ記録はありません。</li></ul></details>
-<footer>VITRON INTERACTIVE NOVEL PROTOTYPE · CASE 01 / FIRST CONNECTION</footer>
+<div class="game">
+  <div class="top"><span>VITRON / SECURITY &amp; RISK MANAGEMENT</span><span>CASE 01 · FIRST CONNECTION</span></div>
+  <main class="stage" id="stage">
+    <div class="background-slot" id="backgroundSlot">BACKGROUND IMAGE AREA</div>
+    <div class="character-slot" id="characterSlot"><div class="character-placeholder" id="characterPlaceholder">CHARACTER</div><img id="characterImage" alt=""></div>
+    <div class="stage-caption" id="sceneCaption">FIRST CONNECTION</div>
+    <div class="overlay" id="choiceOverlay"><div class="choice-panel"><h2 class="choice-title" id="choiceTitle">選択してください</h2><div class="choice-list" id="choiceList"></div></div></div>
+  </main>
+  <section class="dialogue-window" id="dialogueWindow" role="button" tabindex="0" aria-label="クリックして読み進める">
+    <div class="speaker" id="speaker"></div>
+    <div class="textline" id="text"></div>
+    <div class="window-bottom"><span id="counter"></span><button class="advance" id="advance">クリックして進む　›</button></div>
+  </section>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="bottom-meta"><span>背景・立ち絵は後から差し替え可能です</span><span id="percent">0%</span></div>
 </div>
 <script>
+const scriptData=[{"type":"narration","text":"本社ビルのエントランスを抜けると、壁面いっぱいの大型ディスプレイに、夕刻を伺わせる橙と紫のグラデーションが写し出された。そこには、暗闇に潜むかのように家の輪郭が浮かんでいた。"},{"type":"narration","text":"次のシーンでは、女性が玄関に近づくと照明が灯り、扉が自動で開錠される。帰宅前から既に室温が調整されており、暖色で表現された風で室内が満ちている。"},{"type":"narration","text":"キッチンの家電が静かに待機状態へ移り、冷蔵庫の扉には本日の推奨レシピが浮かび上がる。ひとつひとつの動きはそれほど派手ではないが、それらがひとつの流れとしてつながると、"},{"type":"narration","text":"家そのものが住む人を迎えているように見えた。"},{"type":"narration","text":"画面の全体に重なるように、企業ロゴが大きく表示された。短い言葉が添えられている。"},{"type":"narration","text":"VITRON"},{"type":"narration","text":"――Technology for a Better Life."},{"type":"narration","text":"本社勤務は今日が初日である。"},{"type":"narration","text":"これまでの仕事では、お客様の住むご家庭へ出向くことが多かった。現場で機器を見て、お客様の話を聞き、記録と実際の動きを照らし合わせる。そうした仕事から、"},{"type":"narration","text":"今度は本社のSecurity & Risk Managementへ。これは自分自身が希望したキャリアである。今時、未経験からエンジニアへ転向する人間は珍しくない。前向きに、"},{"type":"narration","text":"本社の立場で俯瞰してお客様の安全を守りたいという意向を伝え、この結果を掴み取るに至った。"},{"type":"narration","text":"環境が変わることは理解していたが、磨き上げられたエントランスに立つと、少しばかり場違いな気分になる。"},{"type":"narration","text":"VITRONは、もともと家庭用家電を手がける日本のメーカーとして始まった。近年は自社の製品にデジタル技術をうまく取り込み、IoTやスマートホームの分野へ進出を果たしつつ、"},{"type":"narration","text":"海外企業の買収を重ねながら事業を世界へ広げてきた。現在は通信機能を持つ家電そのものだけでなく、家庭内の機器やサービスをつなぐプラットフォームを自ら運営したり、"},{"type":"narration","text":"企業向けAIエージェントまで扱っており、まるで総合テクノロジー企業のようにも思えてくる。暮らしに関わる製品を自社で持ち、その製品群を共通の基盤で連携させられることが、VITRONの大きな強みである。"},{"type":"dialogue","speaker":"上司","text":"おはようございます。今日からこちらですね"},{"type":"narration","text":"声をかけてきたのは、配属先の上司だった。簡単な挨拶を交わし、今日の流れを確認する。"},{"type":"dialogue","speaker":"上司","text":"まずは業務で関係する部署を1つずつご紹介します。お昼前に同じ部署で働くチームメンバーにご挨拶をしましょう。そして本日の夕方、"},{"type":"dialogue","speaker":"上司","text":"LIFECOREのグローバル発表イベントがありますのでぜひ同席ください。Security & Risk Managementは、いつもイベントのご支援をしているのです。"},{"type":"dialogue","speaker":"あなた","text":"えっ、\"例のイベント\" を現地で見られるのですか！？"},{"type":"dialogue","speaker":"上司","text":"ええ。今日はリハーサルから本番まで立ち会っていただこうと思っています。本来はセキュリティの仕事として伺っているのですが、今日は配属初日ですから、"},{"type":"dialogue","speaker":"上司","text":"我々や他部署のメンバーがどんなことをしているかご紹介する時間にします。"},{"type":"dialogue","speaker":"上司","text":"初日から予定がたくさんで申し訳ないのですが、さっそく今日の案内役を紹介します。"},{"type":"narration","text":"上司が受付脇の大型ディスプレイに目を向けた。そこに、淡い色の衣装をまとった少女が現れる。よく通る声と、見覚えのある笑顔。"},{"type":"dialogue","speaker":"上司","text":"こちら、AIエージェントのmoviです"},{"type":"narration","text":"画面の中の少女は、こちらに気づくと、ぱっと笑顔を明るくした。"},{"type":"dialogue","speaker":"movi","text":"初めまして。moviと申します。本日は配属おめでとうございます。えっと、本日は本社をご案内しながら、VITRONの事業、製品および各部署の活動についてご説明します。どうぞよろしくお願いいたします"},{"type":"dialogue","speaker":"あなた","text":"おお！movi...さん？テレビでよくお見かけしております"},{"type":"dialogue","speaker":"movi","text":"ありがとうございます。そう言っていただけるとうれしいです"},{"type":"narration","text":"彼女のことは知っていた。テレビ、SNS、動画サイト等のパーソナライズされた広告で何度も目にした、VITRONが自前で運営しているバーチャルアイドルだ。"},{"type":"narration","text":"歌やパフォーマンスを披露する姿は知っていたが、まさか本社で社員の案内役まで務めているとは思わなかった。"},{"type":"dialogue","speaker":"あなた","text":"moviの案内を受けられるなんて、ちょっとワクワクしますね"},{"type":"dialogue","speaker":"上司","text":"moviは社内の案内に適任なのです。彼女はVITRONの製品やサービスだけでなく、それを使うお客様のこと、そして各製品がどのような事業につながっているのかまで、幅広く把握しています。"},{"type":"dialogue","speaker":"上司","text":"アドリブも得意なので、本当に新しく来られた方の案内に最適なんです"},{"type":"dialogue","speaker":"あなた","text":"なるほど。だから案内役なのですね"},{"type":"dialogue","speaker":"movi","text":"はい。VITRONを知り尽くしたプロフェッショナルである私に何でもお尋ねください。社長より詳しい私が、しっかりご案内します"},{"type":"narration","text":"画面の中のmoviは、茶目っけのあるお辞儀をした。初日の緊張をほぐして冷静になるは十分だった。"},{"type":"narration","text":"一方で、華々しく活躍されているイメージとのギャップがあって困惑した。どこからツッコミをするべきか悩んで、やめた。"},{"type":"break"},{"type":"narration","text":"moviは真面目に社内を案内しながら、各部門の役割や事業のつながりを説明した。製品の企画から開発を担う部門、世界各地での事業戦略を検討して実行する部門、顧客体験やブランドを担う部門など、"},{"type":"narration","text":"様々な部署がこの巨大なVITRONを支えていた。Security & Risk Managementは、各部門の事業活動が安全に継続できるようリスクを把握し、必要な対策や判断を支える役割を担っていた。"},{"type":"dialogue","speaker":"movi","text":"セキュリティ部門は、問題が起きたときだけ活動するわけではありません。新しいサービスの企画段階から予防策の相談を受けることもありますし、運用の見直しやインシデント対応で他部門と協力することもあります"},{"type":"dialogue","speaker":"あなた","text":"そうすると、関係する部署も多そうですね"},{"type":"dialogue","speaker":"movi","text":"はい。VITRONの製品、クラウドサービス、データ、AIがつながっています。一つの部門だけで完結する仕事は、むしろ少ないと思います"},{"type":"dialogue","speaker":"movi","text":"ほとんどの通信データは、VITRONの中核システムであるLIFECOREを通ります。テレビやエアコン、洗濯機、スマートロック。別々の機器を、"},{"type":"dialogue","speaker":"movi","text":"家庭の状況に合わせて連携させるための中核機能を担っています。ひとつのアプリから全ての家電を操作できるのはもちろん、暮らしの流れを理解し、利用者が許可した範囲で必要なサポートを提案する。"},{"type":"dialogue","speaker":"movi","text":"それがLIFECOREです"},{"type":"dialogue","speaker":"あなた","text":"先回り、ということですね"},{"type":"dialogue","speaker":"movi","text":"もちろん、勝手に何でも決めるわけではありませんよ。できることと、利用者が許可したことは別です。適切な範囲において、技術を使って皆さんの暮らしを少しだけ豊かにします。"},{"type":"dialogue","speaker":"movi","text":"それが\"Technology for a Better Life.\"です"},{"type":"narration","text":"製品の紹介だけではなく、VITRONが目指すビジョン、ポリシー、戦略といった内容も彼女がよく理解していることが伝わった。"},{"type":"dialogue","speaker":"あなた","text":"そんな大事なシステムだというなら、もしLIFECOREと接続できなかったら家電はどうなりますか？"},{"type":"dialogue","speaker":"movi","text":"お住まいの皆さんの安全が優先されます。bluetoothでスマホと連動して最低限の機能は使えます。また、オフラインモードとして動作することも可能です。"},{"type":"dialogue","speaker":"movi","text":"この質問は、疑問ではなく、私の実力を測ろうとしていますね？"},{"type":"dialogue","speaker":"あなた","text":"鋭いですね。そんなことまで分かるんだ.."},{"type":"dialogue","speaker":"movi","text":"わかりますよ。あなたの表情が全てを物語っています"},{"type":"dialogue","speaker":"あなた","text":"えっ、見えているんですか"},{"type":"dialogue","speaker":"movi","text":"いえ、一度言ってみたかっただけです。全く見えません"},{"type":"narration","text":"過去に誰がどんな業務をしてきたのか、経歴は筒抜けのようだ。そして、（本人が言うには）映像として周囲を見る機能は備えていないようだ。"},{"type":"dialogue","speaker":"movi","text":"それでは私の説明は終わりです。この後は配属チームでご挨拶と聞いていますので、上司をここへお呼びしますね"},{"type":"narration","text":"上司からのチャットがmoviに届き、到着まで5分ほど掛かると告げられた。"},{"type":"dialogue","speaker":"あなた","text":"本社で働いていると、引き続きあなたと会話できるんですか？"},{"type":"dialogue","speaker":"movi","text":"あ、私に恋しちゃったんだ"},{"type":"dialogue","speaker":"あなた","text":"いや、そうではなく"},{"type":"dialogue","speaker":"movi","text":"気づいてないでしょ？"},{"type":"dialogue","speaker":"あなた","text":"それ以上続けると、怒られますよ"},{"type":"dialogue","speaker":"movi","text":"今後も会話はできますが、業務にあたっては私より適任な賢いAIエージェントが居ますから、そちらをお勧めします"},{"type":"dialogue","speaker":"movi","text":"その分、私はバーチャルアイドルとして活躍するのが向いているようです。今日のイベントは、ぜひご期待ください"},{"type":"narration","text":"moviはウィンクをした。"},{"type":"break"},{"type":"narration","text":"午後。本社棟に隣接するホールがイベント会場として設営されていた。"},{"type":"narration","text":"高級ホテルにあるカンファレンスルームのように、シャンデリアを抱えた大部屋であり、これもVITRONの資産だと聞いて驚いた。"},{"type":"narration","text":"ステージ中央には、VITRON製スマート家電のデモセットが並んでいる。スマートロック、照明、エアコン、テレビ、電子レンジ、掃除機。あらゆる家電がスマート化され、VITRONの収益に貢献している。"},{"type":"narration","text":"壁面の大型スクリーンには、ひとつの操作から家庭内の機器が連動する様子を見せるデモ映像がループ再生で映し出されていた。"},{"type":"narration","text":"本番まで、まだ数時間ある。スタッフが機材を確認し、進行表を片手に会場を行き来していた。"},{"type":"dialogue","speaker":"上司","text":"紹介します。こちらイベント運営の皆さんです。こちらが本日のデモ環境を担当されています"},{"type":"dialogue","speaker":"イベント運営担当者","text":"初めまして。本日の運営を担当しております。よろしくお願いいたします"},{"type":"dialogue","speaker":"あなた","text":"こちらこそ、よろしくお願いいたします。本日はお世話になります"},{"type":"dialogue","speaker":"イベント運営担当者","text":"こちらが本日のデモ環境です。機器の接続設定を終えて、動作を確認しているところです"},{"type":"narration","text":"スタッフの邪魔にならない場所で、上司とともに準備の様子を見ていた。上司はノートパソコンを開き、カラフルなグラフが動的に変化する画面や、通信記録と思われるログデータを表示しながら、"},{"type":"narration","text":"時折設営メンバーと議論をしていた。"},{"type":"narration","text":"自分の手元にはまだパソコンも配布されておらず、正直、いったい何をすれば良いのかわからなかった。"},{"type":"narration","text":"やがてリハーサルが始まると、デモ機器の一部が想定どおりに動かず、スタッフの間に慌ただしい空気が広がった。"},{"type":"dialogue","speaker":"イベント運営担当者","text":"申し訳ありません。デモ環境の一部が、予定どおりに動いていないようです"},{"type":"dialogue","speaker":"上司","text":"原因は分かっていますか"},{"type":"dialogue","speaker":"イベント運営担当者","text":"昨日、検証用の機器や顧客データを扱う環境と混在しないよう、本番用の環境を切り分けました。その影響かもしれません"},{"type":"dialogue","speaker":"あなた","text":"以前の部署で、家電の保守やメンテナンスを担当していました。差し支えなければ、今の状況を聞かせていただけますか"},{"type":"dialogue","speaker":"イベント運営担当者","text":"それは助かります。実は、昨日の作業内容と現在の設定がうまくつながっていなくて……"},{"type":"dialogue","speaker":"あなた","text":"まず、どこを変更したのか確認したいです。作業記録は残っていますか"},{"type":"narration","text":"担当者は一瞬だけ言葉を探した。"},{"type":"dialogue","speaker":"イベント運営担当者","text":"作業自体は完了しています。記録は……担当者間の引き継ぎに残しているはずです"},{"type":"dialogue","speaker":"あなた","text":"『はず』の部分から、一緒に確認しましょう"},{"type":"dialogue","speaker":"イベント運営担当者","text":"申し訳ありません。リハーサルを止めないよう、先に作業を進めてしまいました"},{"type":"narration","text":"悪意があったわけではない。顧客データとデモ機器が混在することを避けようとした判断そのものは、むしろ妥当だった。ただ、何をどこまで変更したのか、誰が確認したのか。その記録が曖昧なままでは、"},{"type":"narration","text":"別の担当者が状態を正しく把握できない。"},{"type":"dialogue","speaker":"あなた","text":"まず、現在の設定と作業記録を照らし合わせましょう。理由が分かるまでは、元に戻さない方がよさそうです"},{"type":"dialogue","speaker":"イベント運営担当者","text":"はい。お願いします"},{"type":"narration","text":"担当者はほっとしたように頷いた。"},{"type":"narration","text":"端末の画面を確認すると、デモ機器の一部が想定した環境に接続されていなかった。設定の変更自体は、分離作業の内容と一致している。しかし、イベント用の手順書は変更前の構成を前提にしていた。"},{"type":"dialogue","speaker":"あなた","text":"なるほど。設定が壊れているというより、手順書と現在の環境が食い違っているのですね"},{"type":"dialogue","speaker":"イベント運営担当者","text":"そうです。昨日の変更が、資料に反映されていませんでした"},{"type":"dialogue","speaker":"あなた","text":"変更した理由と範囲を記録に残して、手順書も更新しましょう。検証用の環境に戻す必要はありません。設定はこちらで確認します"},{"type":"narration","text":"moviが画面の端に現れた。"},{"type":"dialogue","speaker":"movi","text":"現在の接続状態と、昨日の作業記録を照合しました。分離後の設定に合わせたデモ手順を作成できます。必要な確認項目も一覧にしました"},{"type":"narration","text":"あなたは端末の設定画面を開いた。現場で身につけた経験を頼りに、現在のデモ構成と設定値を一つずつ照らし合わせていく。どこが食い違っているのか、少しずつ輪郭が見えてきた。"},{"type":"dialogue","speaker":"あなた","text":"この接続先とデモ用のグループ設定を合わせれば動くはずです。変更前の値も記録しておきます"},{"type":"narration","text":"担当者と確認しながら設定を修正し、テスト用の機器で動作を確かめる。数分後、接続状態が正常に戻った。"},{"type":"dialogue","speaker":"上司","text":"さすがですね。現場で機器を扱っていた経験が生きています"},{"type":"narration","text":"上司が感心したように言った。"},{"type":"dialogue","speaker":"movi","text":"私は投影資料の方を確認します。現在の構成に合わせて、説明の順番と画面も修正できます"},{"type":"narration","text":"moviはすぐに作業一覧を表示した。主人公が機器設定を確認する一方で、moviは担当者と資料の差分を洗い出し、投影資料を修正していく。"},{"type":"narration","text":"イベント運営担当者が作業一覧を受け取り、端末の設定と一項目ずつ照らし合わせていく。作業の経緯が確認できたところで、デモ環境は予定どおりの構成に整えられた。"},{"type":"narration","text":"だが、問題はそれだけではなかった。"},{"type":"narration","text":"ステージ上で機器を動かすと、今度はスマートロックが反応しない。照明も、決められたタイミングで点灯しなかった。"},{"type":"dialogue","speaker":"開発担当者","text":"設定は合っているはずなのに"},{"type":"narration","text":"開発担当者が端末を操作しながら首を傾げる。"},{"type":"dialogue","speaker":"あなた","text":"機器側の状態を確認しましょう"},{"type":"narration","text":"moviがログを読み込む。しばらくして、画面に診断結果が表示された。"},{"type":"dialogue","speaker":"movi","text":"このデモ機器は、現在のイベント用構成に必要な初期設定が完了していません。製品自体の故障を示す情報はありません"},{"type":"dialogue","speaker":"開発担当者","text":"初期設定が、ですか？"},{"type":"dialogue","speaker":"movi","text":"はい。機器の登録はされていますが、イベント用の動作確認が最後まで実施されていないようです"},{"type":"narration","text":"開発担当者が記録をたどり、ようやく事情が分かった。機器の入れ替えが行われた際、登録作業は済ませたものの、デモ用のシナリオを使った最終確認が抜けていたのだ。"},{"type":"dialogue","speaker":"あなた","text":"機器を交換したとき、登録できた時点で完了にしてしまったのですね"},{"type":"dialogue","speaker":"開発担当者","text":"そういうことですね。製品の問題ではありません。こちらの確認漏れです"},{"type":"narration","text":"開発担当者は苦い顔をしたが、原因が分かれば対処はできる。担当者が初期設定をやり直し、moviが確認用のシナリオを実行する。スマートロックが反応し、照明が点灯した。"},{"type":"narration","text":"残る問題は、発表資料だった。"},{"type":"narration","text":"広報担当者が持ってきたスライドを確認すると、製品の仕様がページごとに食い違っていた。接続できる機器の範囲は旧モデルのものなのに、操作方法は現行モデルの説明になっている。別のページには、"},{"type":"narration","text":"すでに廃止された機能まで残っていた。"},{"type":"dialogue","speaker":"あなた","text":"これは、どなたかが古い資料をそのまま使ったということですか"},{"type":"dialogue","speaker":"広報担当者","text":"いえ、そう単純でもないんです。製品開発側から届いた資料をもとに、こちらでもイベント向けに修正しました。ただ、途中で別の担当者も更新していて……"},{"type":"dialogue","speaker":"製品開発担当者","text":"開発側でも、仕様変更のたびに資料を更新しています。広報側で編集しているとは聞いていましたが、どの版を使っているかまでは把握していませんでした"},{"type":"dialogue","speaker":"広報担当者","text":"こちらは、開発側の資料が更新されたと聞いて、手元のスライドを直したんです"},{"type":"narration","text":"それぞれが自分の担当範囲を、責任を持って更新していた。問題は、その成果を一つにまとめる役割が曖昧だったことらしい。複数のファイルが、それぞれ別の担当者によって最新版になっていた。困ったことに、"},{"type":"narration","text":"どれも自信たっぷりに最新版を名乗っている。"},{"type":"dialogue","speaker":"movi","text":"少し確認させてください。製品の正式な仕様と、これまでの変更履歴を照合します"},{"type":"narration","text":"moviは製品データベースと各担当者の資料を読み込み始めた。単純に更新日時の新しいファイルを選ぶのではない。機能ごとに正式な仕様を確認し、どの変更がいつ反映されたのかを整理していく。"},{"type":"dialogue","speaker":"movi","text":"確認できました。こちらのページは現行モデルの仕様ですが、接続条件だけ旧モデルのままです。こちらは広報向けに表現を変更した際、注意書きが抜けています"},{"type":"dialogue","speaker":"製品開発担当者","text":"確かに、その機能は先月の更新で条件が変わっています"},{"type":"dialogue","speaker":"広報担当者","text":"こちらの説明も、別の資料から持ってきたものです。内容が混ざってしまったんですね"},{"type":"dialogue","speaker":"movi","text":"はい。ファイル単位で最新版を決めるのではなく、項目ごとに正しい情報を確認する必要があります。私の方で現行仕様に沿って資料を組み直しますので、最後に開発と広報の両方で確認をお願いします"},{"type":"dialogue","speaker":"あなた","text":"誰か一人の更新漏れというより、更新した情報を統合する手順がなかったのですね"},{"type":"dialogue","speaker":"広報担当者","text":"そのとおりです。次からは、どれを正本にするか決めておきます"},{"type":"dialogue","speaker":"製品開発担当者","text":"仕様の確定箇所も分かるようにしておきます"},{"type":"narration","text":"moviが現行の製品知識をもとに資料を再構成し、開発担当者が技術的な正しさを、広報担当者が説明表現を確認する。今度は、ページごとの内容が一つの製品像としてつながっていた。"},{"type":"narration","text":"問題は、ひとつずつ片付いていった。少なくとも、資料の中で製品が何種類にも増殖する事態は避けられた。"},{"type":"dialogue","speaker":"上司","text":"機器設定はあなた、資料はmovi。いい組み合わせですね"},{"type":"narration","text":"上司の言葉に、moviが画面の中でうれしそうに微笑む。"},{"type":"dialogue","speaker":"movi","text":"ありがとうございます。私たち、相性が良いのかもしれませんね"},{"type":"dialogue","speaker":"上司","text":"まだ初日です。これから確かめていけばいいでしょう"},{"type":"narration","text":"上司はそう言ったが、口元には満足そうな笑みがあった。"},{"type":"break"},{"type":"narration","text":"リハーサルは予定より少し遅れて再開された。"},{"type":"narration","text":"今度は、スマートロックが正しく反応し、照明が点灯する。エアコンが室温を調整し、テレビの画面にLIFECOREの案内が映し出された。機器同士が連携する様子を見て、会場のスタッフから小さな拍手が起こる。"},{"type":"dialogue","speaker":"イベント運営担当者","text":"よかったです。これで本番に間に合います"},{"type":"narration","text":"イベント運営の担当者が、ようやく肩の力を抜いた。"},{"type":"dialogue","speaker":"あなた","text":"ただ、今日の問題は全部、別々の原因でしたね"},{"type":"dialogue","speaker":"イベント運営担当者","text":"そうですね"},{"type":"dialogue","speaker":"イベント運営担当者","text":"最初はひとつの大きなトラブルかと思いました"},{"type":"dialogue","speaker":"あなた","text":"環境の分離、機器の初期設定、資料の更新。それぞれ別の作業です。ひとまとめにして考えると、かえって原因を見誤ります"},{"type":"narration","text":"そう答えると、担当者は納得したように頷いた。"},{"type":"narration","text":"moviが隣のディスプレイに顔を出す。"},{"type":"dialogue","speaker":"movi","text":"今日の調査、なかなか良かったです。最初から全部を疑うのではなく、ひとつずつ確かめていましたね"},{"type":"dialogue","speaker":"あなた","text":"あなたの確認も助かりました"},{"type":"dialogue","speaker":"movi","text":"えっ、そこはもう少し褒めてくださってもいいのではありませんか？"},{"type":"dialogue","speaker":"あなた","text":"十分に助かったと言ったつもりですが"},{"type":"dialogue","speaker":"movi","text":"うーん。まだ足りないですね"},{"type":"narration","text":"moviは頬をふくらませた。画面の向こうの表情が、妙に人間らしく見える。"},{"type":"dialogue","speaker":"movi","text":"本番では、もっとすごいところをお見せします。ぜひ見ていてくださいね"},{"type":"break"},{"type":"narration","text":"夕刻、LIFECOREのグローバル発表イベントが始まった。"},{"type":"narration","text":"会場の照明が落ち、スクリーンにVITRONのロゴが浮かび上がる。続いて、家庭の一日を描いた映像が流れた。朝の目覚めから、外出、帰宅、夜のくつろぎまで。暮らしの場面に合わせて、"},{"type":"narration","text":"家電や住宅設備が自然につながっていく。"},{"type":"narration","text":"そして、ステージにmoviが登場した。"},{"type":"dialogue","speaker":"movi","text":"皆さま、本日はお越しいただき、ありがとうございます！"},{"type":"narration","text":"明るい声が会場に響く。彼女は製品の特徴を紹介し、LIFECOREが目指す暮らしの姿を語った。説明は分かりやすく、時折挟む冗談に客席から笑いが起きる。"},{"type":"narration","text":"最後に、moviは音楽に合わせて歌い始めた。"},{"type":"narration","text":"スクリーンには、家の窓から見える朝焼けや、帰宅した人を迎える灯りが映し出される。歌声に合わせて、ステージ上の照明がゆっくりと変化していった。"},{"type":"narration","text":"リハーサルで起きた小さな問題など、最初からなかったかのようだった。"},{"type":"narration","text":"イベントは成功した。"},{"type":"narration","text":"ところが、本番の終盤、予定外の問題が起きた。"},{"type":"narration","text":"海外拠点との中継映像を流す場面で、会場スクリーンに表示するはずの映像が切り替わらない。運営スタッフが復旧を試みるが、次の進行までに原因を特定して修正する時間はなかった。舞台袖に緊張が走る。"},{"type":"dialogue","speaker":"イベント運営スタッフ","text":"映像が出ません。予定していた紹介パートが抜けてしまいます"},{"type":"narration","text":"スタッフの声がインカム越しに届く。上司が状況を確認しようとした、そのときだった。"},{"type":"narration","text":"moviは進行を止めなかった。"},{"type":"dialogue","speaker":"movi","text":"世界各地の皆さまとつながる前に、少しだけ、皆さまの暮らしを想像してみてください"},{"type":"narration","text":"予定されていた映像の代わりに、moviは会場の観客へ語りかけた。朝、家を出るとき。仕事から帰ってきたとき。離れて暮らす家族と連絡を取るとき。LIFECOREが支える日常の場面を、"},{"type":"narration","text":"観客の反応を見ながら一つずつ言葉にしていく。"},{"type":"dialogue","speaker":"movi","text":"遠く離れていても、暮らしの中には、つながっている瞬間があります。VITRONは、その一つひとつを、もっと安心で快適なものにしたいと考えています"},{"type":"narration","text":"言葉に合わせて、スタッフが用意していた別の静止画と製品デモがスクリーンに映し出される。moviはその場の素材を使い、予定されていた紹介内容を自然につなぎ直した。客席からは、"},{"type":"narration","text":"むしろ演出の一部だと思ったような拍手が起こる。"},{"type":"narration","text":"主人公は舞台袖で、その対応を見つめていた。台本どおりに話すだけなら、ここまで自然にはつながらない。観客の反応を読み、使える情報を選び、短い時間で構成を組み替えている。"},{"type":"dialogue","speaker":"あなた","text":"……あれを即興で？"},{"type":"dialogue","speaker":"上司","text":"ええ。moviは状況に合わせた表現や会話が得意なんです"},{"type":"narration","text":"上司も感心を隠さなかった。"},{"type":"narration","text":"イベントは最後まで滞りなく進み、成功のうちに幕を閉じた。"},{"type":"narration","text":"終了後、スタッフが片付けを始める中、moviが近くのモニターに現れた。"},{"type":"dialogue","speaker":"movi","text":"本日の私、いかがでしたか？"},{"type":"dialogue","speaker":"あなた","text":"とても良かったです。説明も分かりやすかったですし、パフォーマンスも見事でした"},{"type":"dialogue","speaker":"movi","text":"ありがとうございます。そう言っていただけてうれしいです"},{"type":"narration","text":"そう言いながらも、moviは少しだけ視線をそらした。"},{"type":"dialogue","speaker":"movi","text":"これからも、こうして一緒にお仕事をするのですよね"},{"type":"dialogue","speaker":"あなた","text":"そのつもりです"},{"type":"dialogue","speaker":"movi","text":"よかったです。これから、どうぞよろしくお願いいたします"},{"type":"dialogue","speaker":"あなた","text":"こちらこそ。今日はありがとうございました"},{"type":"dialogue","speaker":"movi","text":"……はい！"},{"type":"narration","text":"moviは一瞬だけ照れたように笑い、それからいつもの調子に戻った。"},{"type":"dialogue","speaker":"movi","text":"でも、次はもう少し褒めてくださいね。私、褒められると伸びるタイプなんです！"},{"type":"narration","text":"イベント終了後、運営担当者から、リハーサルで確認した設定や作業内容を記録として残したいと相談された。今回のような問題が起きたとき、担当者によって確認する手順が変わらないようにしたいという。"},{"type":"dialogue","speaker":"あなた","text":"今日確認した内容を、初期設定から動作確認まで一つの手順書にまとめておきましょう。変更した理由や確認結果も残せるようにしておけば、次の担当者も状況を追えます"},{"type":"dialogue","speaker":"イベント運営担当者","text":"ぜひお願いします。今日の内容を、今後のデモ環境でも使える形にしたいです"},{"type":"dialogue","speaker":"movi","text":"作業記録と製品データベースを照合して、手順書のたたき台を作成します。設定項目だけでなく、確認する順番も整理しますね"},{"type":"narration","text":"あなたはmoviが作成した資料を確認した。機器の登録、接続確認、グループ設定、動作テスト。必要な項目はそろっている。最後に、LIFECOREの接続先を記載する欄が目に留まった。"},{"type":"dialogue","speaker":"あなた","text":"接続先のIPアドレスは、こちらで合っています。以前、顧客宅の機器を担当していた頃に使っていた正規の接続先です"},{"type":"dialogue","speaker":"イベント運営担当者","text":"今も同じアドレスなのでしょうか"},{"type":"dialogue","speaker":"あなた","text":"念のため、現在の環境から疎通を確認しましょう"},{"type":"narration","text":"端末から接続先へ ping を送る。応答はすぐに返ってきた。あなたは社内の製品情報とも照合し、記憶していたアドレスが正規のLIFECORE接続先であることを確認した。"},{"type":"dialogue","speaker":"movi","text":"疎通を確認できました。手順書にも、接続先の確認方法と、変更時には正式な製品情報を参照することを記載しておきます"},{"type":"dialogue","speaker":"あなた","text":"お願いします。IPアドレスだけを覚えておくのではなく、どの情報を根拠に確認したかも残しておきましょう"},{"type":"dialogue","speaker":"イベント運営担当者","text":"これなら、別の担当者でも同じ手順で確認できますね"},{"type":"narration","text":"完成した手順書は、イベント運営部門の標準資料として保管されることになった。後日、顧客サポート部門からも、機器の初期設定や接続確認に使える資料として共有してほしいという依頼が届く。"},{"type":"narration","text":"現場での確認手順をそろえる目的で、手順書は顧客サポート向けにも展開されていった。"},{"type":"narration","text":"初日の仕事は、こうして終わった。"},{"type":"narration","text":"このときはまだ、彼女と過ごす時間が、これほど長く続くことになるとは思っていなかった。"}];
+const choicePoints=[{"after":60,"label":"ここまでの説明を整理する","choices":["VITRONの事業と部署の関係を意識する","moviの案内を聞きながら進む"]},{"after":122,"label":"リハーサルの状況を確認する","choices":["担当者の説明と作業記録を確認する","機器の現在の設定を確認する","手順書と現在の構成を照合する"]},{"after":169,"label":"原因を切り分ける","choices":["機器の初期設定を確認する","製品仕様と発表資料の差分を確認する"]},{"after":207,"label":"手順書の確認を進める","choices":["接続先を製品情報と照合する","接続先への疎通を確認する"]}];
+let index=0,choiceOpen=false;
 const $=id=>document.getElementById(id);
-const state={notes:[],choice:null,scene:0};
-function note(text){if(!state.notes.includes(text)){state.notes.push(text);renderNotes()}}
-function renderNotes(){$("noteCount").textContent=state.notes.length;$("noteList").innerHTML=state.notes.length?state.notes.map(x=>"<li>"+x+"</li>").join(""):"<li>まだ記録はありません。</li>"}
-function show({chapter="FIRST CONNECTION",place,title,body,speaker,line,choices,next, hint}){
- $("chapterLabel").textContent=chapter;$("sceneCount").textContent="SCENE "+String(++state.scene).padStart(2,"0");
- $("place").textContent=place;$("sceneTitle").textContent=title;$("prose").innerHTML=body.map(p=>"<p>"+p+"</p>").join("");
- $("dialogue").hidden=!speaker;$("speaker").textContent=speaker||"";$("line").textContent=line||"";
- $("choices").innerHTML="";$("next").hidden=!next;$("next").onclick=next||null;$("hint").textContent=hint||"選択によって会話や手がかりが変化します。";
- (choices||[]).forEach(c=>{const b=document.createElement("button");b.className="choice";b.innerHTML=c.label+(c.sub?"<small>"+c.sub+"</small>":"");b.onclick=c.run;$("choices").append(b)});
+function render(){
+  if(index>=scriptData.length){$('speaker').textContent='';$('text').textContent='— CASE 01 END —';$('counter').textContent='END';$('advance').textContent='最初から';$('advance').onclick=e=>{e.stopPropagation();index=0;render()};return}
+  const item=scriptData[index];
+  $('speaker').textContent=item.type==='dialogue'?item.speaker:'';
+  $('text').textContent=item.text||'';
+  $('sceneCaption').textContent=item.type==='break'?'SCENE CHANGE':'FIRST CONNECTION';
+  $('counter').textContent=(index+1)+' / '+scriptData.length;
+  $('progress').style.width=((index+1)/scriptData.length*100)+'%';
+  $('percent').textContent=Math.floor((index+1)/scriptData.length*100)+'%';
+  if(item.type==='break'){$('text').textContent='';$('speaker').textContent='';$('sceneCaption').textContent='SCENE CHANGE'}
+  const point=choicePoints.find(p=>p.after===index+1);
+  if(point&&!point.shown){point.shown=true;openChoices(point)}
 }
-function opening(){
- show({place:"VITRON本社・エントランス",title:"初出社の朝",body:[
- "ガラス張りのエントランスには、企業ロゴとともに「Technology for a Better Life.」という文字が掲げられていた。",
- "今日から、あなたはVITRONのSecurity & Risk Management部門で働く。前職では家電の保守やメンテナンスを担当していたが、全社のセキュリティを扱う仕事は初めてだった。",
- "受付カウンターの向こうで、担当者が来訪者の確認をしている。"
- ],speaker:"受付担当者",line:"おはようございます。本日からご勤務でしょうか。お名前を確認してもよろしいでしょうか。",choices:[
- {label:"丁寧に挨拶し、所属部署を伝える",run:()=>{note("初出社。所属はSecurity & Risk Management。");reception(true)}},
- {label:"入館手続きについて先に確認する",run:()=>{note("初出社。入館手続きの案内を受けた。");reception(false)}}
- ]});
+function openChoices(point){
+  choiceOpen=true;$('choiceTitle').textContent=point.label;$('choiceList').innerHTML='';
+  point.choices.forEach(label=>{const b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>{choiceOpen=false;$('choiceOverlay').classList.remove('open');index++;render()};$('choiceList').appendChild(b)});
+  $('choiceOverlay').classList.add('open');
 }
-function reception(polished){
- show({place:"VITRON本社・エントランス",title:"案内された先",body:[
- polished?"受付担当者は穏やかにうなずき、入館証を用意した。":"受付担当者は必要事項を確認し、入館証を用意した。",
- "エレベーターで指定されたフロアへ向かう。セキュリティ部門のフロアは静かで、壁面のモニターには各事業部の稼働状況が表示されていた。"
- ],speaker:"受付担当者",line:"本日はよろしくお願いいたします。担当の上司が会議室でお待ちです。こちらへどうぞ。",next:supervisor});
-}
-function supervisor(){
- show({place:"本社・会議室",title:"上司との初対面",body:[
- "会議室では、上司がタブレットを閉じて立ち上がった。机の上には、VITRONの事業概要と本日の予定が並んでいる。",
- "挨拶を交わしたあと、上司は会社の歩みを簡潔に説明した。家電メーカーとして始まったVITRONは、IoT、スマートホーム、統合AIプラットフォームへと事業を広げ、現在は世界各地で製品とサービスを展開している。"
- ],speaker:"上司",line:"本日からよろしくお願いいたします。まずは当社の事業と、各部門の関係を知っていただきたいと思っています。",choices:[
- {label:"セキュリティ部門が事業にどう関わるか尋ねる",run:()=>{note("Security & Risk Managementは事業横断でリスクを支援する。");company("security")}},
- {label:"今日の予定とイベント参加の目的を尋ねる",run:()=>{note("本日はLIFECOREのグローバル発表イベントのリハーサルに同行する。");company("schedule")}}
- ]});
-}
-function company(kind){
- show({place:"本社・会議室",title:"事業を知る",body:[
- kind==="security"?"上司は、セキュリティ部門が単にシステムを監視するだけではないと説明した。製品開発、サービス運用、顧客対応など、事業の判断に関わるリスクを横断的に確認する。":"上司は、今日の予定表をあなたに見せた。午前中は事業説明、午後はLIFECOREのグローバル発表イベントのリハーサルに同行することになっている。",
- "VITRONの製品は、家庭内の機器をつなぐ共通基盤「LIFECORE」と連携している。スマートロックや照明、空調、テレビなどをまとめて管理し、暮らしに合わせて連携させる仕組みだ。",
- "上司は資料を閉じ、会議室の外へ目を向けた。"
- ],speaker:"上司",line:"現場を見ていただくのが一番です。今日は発表イベントの準備に同行してください。製品と人の動きを一緒に見ていきましょう。",next:introduce});
-}
-function introduce(){
- show({place:"本社・イベント準備フロア",title:"もう一人の案内役",body:[
- "イベント準備フロアに入ると、大型モニターにステージ映像が映し出されていた。スタッフが資料を確認し、機材の動作をチェックしている。",
- "その映像の隅から、明るい声が聞こえた。"
- ],speaker:"上司",line:"社内業務の案内は、こちらのmoviにも手伝ってもらいます。製品情報や社内資料にも詳しいので、遠慮なく聞いてください。",next:moviIntro});
-}
-function moviIntro(){
- show({place:"イベント準備フロア",title:"movi",body:[
- "モニターの中で、アイドル衣装のキャラクターが手を振った。広告やライブで人気を集めるバーチャルアイドルであり、社内では従業員を支援するAIエージェントとしても働いている。"
- ],speaker:"movi",line:"はじめまして！ 今日の案内役を担当します。分からないことがあれば、何でも聞いてくださいね。……あ、でも私にも分からないことはあります。そこは期待値の調整をお願いします！",choices:[
- {label:"moviに、今日のイベントについて尋ねる",run:()=>{note("moviは社内案内も担当するAIエージェント。");eventBrief("event")}},
- {label:"moviに、LIFECOREについて詳しく尋ねる",run:()=>{note("LIFECOREはVITRON製品をつなぐスマートホーム基盤。");eventBrief("lifecore")}}
- ]});
-}
-function eventBrief(kind){
- show({place:"イベント準備フロア",title:"発表イベントの準備",body:[
- kind==="event"?"moviは今日の発表内容と進行表を表示した。世界各地の関係者に向けて、LIFECOREの新しい連携機能を紹介する大きなイベントだ。":"moviはLIFECOREの構成図を表示した。家庭内の機器を共通基盤につなぎ、状態に応じて連携させる。個々の製品だけでなく、組み合わせによって価値を生むのが特徴だ。",
- "上司によると、あなたに同行してもらうのは、製品そのものだけでなく、開発・広報・運営がどう連携しているかを知ってもらうためでもある。"
- ],speaker:"movi",line:"リハーサルでは、製品デモとプレゼンテーションの両方を確認します。私は資料と進行を見ますので、現場の様子を一緒に見てください。",next:rehearsal});
-}
-function rehearsal(){
- show({place:"イベントホール・舞台袖",title:"リハーサル開始",body:[
- "ステージにはスマートロック、照明、空調を模したデモ機器が並んでいた。スタッフが進行表に沿って動作を確認している。",
- "ところが、最初のデモでスマートロックの状態が画面に反映されなかった。続く照明のシーンも、予定した動きにならない。",
- "運営担当者が端末を操作し、何度か接続を試している。"
- ],speaker:"イベント運営担当者",line:"申し訳ありません。昨日、検証用機器や顧客データを扱う環境と混在しないよう、本番用の環境を切り分けたのですが、その後から一部のデモがうまく動かなくなっています。",choices:[
- {label:"まず担当者に、昨日の作業内容を聞く",run:()=>{note("前日に本番デモ環境を分離。目的は顧客データ保護。");investigate("ask")}},
- {label:"端末の設定画面を確認する",run:()=>{note("端末はイベント用ネットワークに接続され、分離状態は有効。");investigate("device")}},
- {label:"進行表と手順書を確認する",run:()=>{note("手順書は環境分離前の構成を前提としている。");investigate("manual")}}
- ]});
-}
-function investigate(which){
- const content={
- ask:{title:"作業の理由",body:["担当者は、検証用機器と顧客データが本番デモに混ざることを防ぐため、前日にネットワークを分離したと説明した。作業後の確認は行ったものの、変更内容を手順書へ反映する時間はなかったという。"],speaker:"あなた",line:"環境を分離した理由と、その後の確認内容をもう少し詳しく教えていただけますか。"},
- device:{title:"端末の状態",body:["端末の設定画面を確認する。イベント用ネットワークに接続され、環境分離も有効になっている。機器登録の状態にも異常は見当たらない。少なくとも、設定値が壊れているようには見えなかった。"],speaker:"あなた",line:"端末の設定自体は、現在の構成と一致しているようです。接続先を戻す前に、変更の経緯を確認した方がよさそうです。"},
- manual:{title:"古い前提の手順書",body:["手順書には、分離前のネットワーク構成が記載されていた。現在の環境で必要な確認手順は反映されていない。端末の設定が正しくても、古い手順に従えばデモが成立しない可能性がある。"],speaker:"movi",line:"手順書の更新日が、昨日の環境変更より前ですね。設定と手順書の前提がずれている可能性があります。"}
- }[which];
- show({place:"イベントホール・舞台袖",title:content.title,body:content.body,speaker:content.speaker,line:content.line,next:()=>{
- if(which==="ask")note("運営担当者は作業後の手順書更新を行えていなかった。");
- if(which==="device")note("機器登録に異常は見当たらない。");
- if(which==="manual")note("手順書は環境分離前の構成を前提としている。");
- afterInvestigation(which);
- }});
-}
-function afterInvestigation(last){
- show({place:"イベントホール・舞台袖",title:"情報をつなぐ",body:[
- "あなたは確認した内容を整理した。環境分離は顧客データを守るための作業であり、端末の設定も現在の構成に沿っている。一方、手順書は古い環境を前提にしたままだ。",
- "原因を機器の故障と決めつけるには、まだ根拠が足りない。"
- ],speaker:"movi",line:"今ある情報を合わせると、環境を元に戻すより、変更後の構成に合わせて手順を確認する方がよさそうです。",choices:[
- {label:"環境分離を維持し、手順書と確認手順を更新する",sub:"顧客データ保護を優先し、変更を記録する",run:resolve},
- {label:"ひとまず環境分離を解除して、以前の状態に戻す",sub:"デモの復旧を急ぐ",run:()=>wrong("環境分離には顧客データを守る目的があります。原因を確かめずに解除すれば、別のリスクを生みます。")},
- {label:"機器の故障と判断し、デモ機器を交換する",sub:"設定や手順の確認は後回しにする",run:()=>wrong("機器の故障を示す証拠はありません。交換しても、古い手順書が残れば同じ問題が起こる可能性があります。")}
- ]});
-}
-function wrong(message){
- show({place:"イベントホール・舞台袖",title:"判断を見直す",body:[message,"運営担当者は、あなたの説明を待っている。確認できた事実に立ち返り、もう一度考えることにした。"],speaker:"あなた",line:"すみません。確認できた事実を踏まえて、対応を考え直します。",next:afterInvestigation});
-}
-function resolve(){
- note("判断：環境分離を維持し、手順書と確認記録を更新する。");
- show({place:"イベントホール・舞台袖",title:"リハーサル再開",body:[
- "あなたは、環境分離を解除しないこと、変更内容を記録すること、現在のネットワーク構成に合わせて手順書を更新することを提案した。",
- "運営担当者はうなずき、moviは最新の製品情報と資料を照合しながら、発表用の手順を整えていく。",
- "機器の接続を確認し直すと、デモは予定どおりに動き始めた。"
- ],speaker:"イベント運営担当者",line:"ありがとうございます。環境を戻すのではなく、変更後の状態を正として手順を整えるのですね。これなら顧客データの保護も維持できます。",next:ending});
-}
-function ending(){
- show({chapter:"FIRST CONNECTION · CONTINUE",place:"イベントホール・舞台袖",title:"最初の仕事",body:[
- "上司は、更新された手順書に目を通してから、あなたとmoviに向き直った。",
- "リハーサルは再開した。しかし、本番イベントでは別の問題が起こる。映像が突然止まり、予定していた製品紹介を続けられなくなったのだ。",
- "スタッフが息をのむ中、moviはステージ映像を見つめた。"
- ],speaker:"上司",line:"初日からお疲れさまでした。原因を決めつけず、現場の人の話と記録をつないで考えられていましたね。",choices:[
- {label:"moviと一緒に、次のトラブルに備える",run:()=>show({chapter:"CASE 01 · NEXT SCENE",place:"イベントホール・ステージ袖",title:"予定外の沈黙",body:["映像が止まったまま、会場には短い沈黙が広がる。moviは進行表を閉じ、ステージへ向かった。","ここから先は、準備された台本だけでは乗り切れない。あなたはmoviとともに、現場の状況を見守る。"],speaker:"movi",line:"大丈夫です。こういうときのために、私がいるんですから！",next:()=>show({place:"END OF DEMO",title:"ノベル形式の冒頭体験・終了",body:["ここまでが、物語を読み進めながら選択と調査を行うCASE01の冒頭プロトタイプです。","次の段階では、本番イベントでのmoviの即興対応、終了後のセットアップ手順書作成、そして後の事件につながる情報を続けて実装できます。"],speaker:"あなた",line:"まずは、ここまでの流れを確認しましょう。",choices:[{label:"最初から読み直す",run:()=>{state.scene=0;state.notes=[];renderNotes();opening()}}]})})}
- ]});
-}
-opening();
+function advance(){if(choiceOpen)return;index++;render()}
+$('dialogueWindow').addEventListener('click',advance);
+$('dialogueWindow').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance()}});
+$('advance').addEventListener('click',e=>{e.stopPropagation();advance()});
+render();
 </script>
-</body>
-</html>
+</body></html>
